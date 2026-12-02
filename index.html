@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Noticias - EcoNews En Vivo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-dark">
+
+    <!-- Barra de Navegación -->
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="IMG/logo.png" alt="Logo Noticiero" class="logo-img" onerror="this.style.display='none'">
+            <div class="logo">ERX <span>MEDIA</span></div>
+        </div>
+
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#" data-categoria="todos">Inicio</a></li>
+                <li class="nav-item"><a href="#" data-categoria="Política">Política</a></li>
+                <li class="nav-item"><a href="#" data-categoria="Tecnología">Tecnología</a></li>
+                <li class="nav-item"><a href="#" data-categoria="Salud">Salud</a></li>
+            </ul>
+        </nav>
+
+        <button id="theme-toggle" class="theme-btn" aria-label="Cambiar tema">
+            <span class="btn-icon">☀️</span>
+        </button>
+    </header>
+
+    <!-- Prompter de Última Hora -->
+    <div class="prompter-container">
+        <div id="prompter-ticker" class="prompter-text">Cargando últimas horas de la redacción...</div>
+        <button id="prompter-toggle-btn" class="prompter-control" aria-label="Pausar o reanudar">⏸️</button>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <main class="main-container">
+        <!-- Barra Lateral Izquierda -->
+        <aside class="sidebar sidebar-left">
+            <h3>Publicidad</h3>
+           <div class="ad-space">
+                <video class="ad-video" autoplay loop muted playsinline>
+                    <source src="VID/utb.mp4" type="video/mp4">
+                </video>
+            </div>
+        </aside>
+
+        <!-- Sección Central de Noticias -->
+        <section class="news-section">
+            <h2 class="section-title">Últimas Noticias</h2>
+            <div id="news-container" class="news-grid">
+                <p>Cargando feeds de noticias...</p>
+            </div>
+        </section>
+
+        <!-- Barra Lateral Derecha -->
+        <aside class="sidebar sidebar-right">
+            <h3>Publicidad</h3>
+            <div class="ad-space">
+                <video class="ad-video" autoplay loop muted playsinline>
+                    <source src="VID/VIDEO.mp4" type="video/mp4">
+                </video>
+            </div>
+            <h3>Tiempo</h3>
+            <div class="ad-space">
+                 <img src="IMG/tiempo.png" onerror="this.style.display='none'">
+            </div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

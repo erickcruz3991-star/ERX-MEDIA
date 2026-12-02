@@ -1,0 +1,418 @@
+/* ==========================================================================
+   Variables de Entorno y Paleta de Colores (Temas Dinámicos)
+   ========================================================================== */
+:root {
+    --bg-gradient: linear-gradient(135deg, #000000, #001f3f, #0077b6, #000000);
+    --navbar-bg: rgba(0, 0, 0, 0.85);
+    --sidebar-bg: rgba(0, 0, 0, 0.7);
+    --card-bg: rgba(0, 0, 0, 0.8);
+    --section-bg: rgba(0, 0, 0, 0.5);
+    --text-color: #ffffff;
+    --text-muted: #666666;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --primary-color: #00b4d8;
+    --prompter-bg: rgba(150, 0, 0, 0.25);
+    --prompter-border: #ff3333;
+    --prompter-text-color: #ff4d4d;
+    --prompter-glow: 0 0 10px #ff3333, 0 0 20px #ff3333;
+    --shadow-color: rgba(0, 180, 216, 0.4);
+}
+
+body.theme-light {
+    --bg-gradient: linear-gradient(135deg, #f4f7f6, #e0e5ec, #d1d8e0, #f4f7f6);
+    --navbar-bg: rgba(255, 255, 255, 0.95);
+    --sidebar-bg: rgba(255, 255, 255, 0.9);
+    --card-bg: rgba(255, 255, 255, 1);
+    --section-bg: rgba(240, 244, 248, 0.8);
+    --text-color: #1a1a1a;
+    --text-muted: #888888;
+    --border-color: rgba(0, 0, 0, 0.1);
+    --primary-color: #0077b6;
+    --prompter-bg: rgba(255, 230, 230, 0.95);
+    --prompter-border: #cc0000;
+    --prompter-text-color: #cc0000;
+    --prompter-glow: 0 0 5px rgba(204, 0, 0, 0.3);
+    --shadow-color: rgba(0, 119, 182, 0.2);
+}
+
+/* ==========================================================================
+   Estilos Generales y Reset
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+    background: var(--bg-gradient);
+    background-size: 400% 400%;
+    animation: movimientoFondo 15s ease infinite;
+    color: var(--text-color);
+    min-height: 100vh;
+}
+
+@keyframes movimientoFondo {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* ==========================================================================
+   Barra de Navegación Sticky Superior
+   ========================================================================== */
+.navbar {
+    background-color: var(--navbar-bg);
+    border-bottom: 3px solid var(--primary-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--primary-color);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--text-color);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-item a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.nav-item a:hover {
+    color: var(--primary-color);
+}
+
+.theme-btn {
+    background: var(--border-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+}
+
+.theme-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   Barra de Texto en Movimiento (Prompter Fijo)
+   ========================================================================== */
+.prompter-container {
+    background-color: var(--prompter-bg);
+    border-bottom: 2px solid var(--prompter-border);
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 73px;
+    z-index: 999;
+    padding: 8px 40px 8px 0;
+    display: flex;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.prompter-text {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;
+    color: var(--prompter-text-color);
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: var(--prompter-glow);
+    animation: prompterEfecto 90s linear infinite;
+}
+
+.prompter-text.paused,
+.prompter-container:hover .prompter-text {
+    animation-play-state: paused !important;
+    cursor: pointer;
+}
+
+@keyframes prompterEfecto {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-100%, 0, 0); }
+}
+
+.prompter-control {
+    position: absolute;
+    right: 10px;
+    background: var(--prompter-border);
+    border: none;
+    color: #ffffff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    z-index: 1001;
+}
+
+/* ==========================================================================
+   Contenedor Grid de Tres Columnas Balanceadas
+   ========================================================================== */
+.main-container {
+    display: grid;
+    grid-template-columns: 250px 1fr 250px;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    background-color: var(--sidebar-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: fit-content;
+    position: sticky;
+    top: 130px;
+}
+
+.sidebar h3 {
+    font-size: 12px;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+}
+
+.ad-space {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px dashed var(--border-color);
+    border-radius: 4px;
+    min-height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.ad-video {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.ad-placeholder {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Bloque Central de Contenidos */
+.news-section {
+    background-color: var(--section-bg);
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.section-title {
+    font-size: 22px;
+    border-left: 5px solid var(--primary-color);
+    padding-left: 10px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Tarjetas de Noticias Modernas */
+.news-card {
+    background-color: var(--card-bg);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+.news-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px var(--shadow-color);
+}
+
+.image-wrapper {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    position: relative;
+}
+
+.news-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.news-card:hover .news-image {
+    transform: scale(1.15);
+}
+
+.foto-autor {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    pointer-events: none;
+    letter-spacing: 0.5px;
+}
+
+.news-content {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.news-category {
+    font-size: 11px;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.news-title {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   Vista de Detalle Estándar (Lectura de Noticia Única)
+   ========================================================================== */
+.noticia-detalle-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.btn-regresar {
+    align-self: flex-start;
+    background-color: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--text-color);
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+.btn-regresar:hover {
+    background-color: var(--primary-color);
+    color: #000000;
+    box-shadow: 0 0 10px var(--shadow-color);
+}
+
+.detalle-imagen-wrapper {
+    width: 100%;
+    max-height: 380px;
+    overflow: hidden;
+    position: relative;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.detalle-imagen {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detalle-texto {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-color);
+    text-align: justify;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* ==========================================================================
+   Diseño Adaptable (Media Queries Avanzados)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .main-container { grid-template-columns: 1fr; }
+    .sidebar { position: static; width: 100%; }
+    .sidebar-left { order: 2; }
+    .sidebar-right { order: 3; }
+}
+
+@media (max-width: 768px) {
+    .navbar { flex-direction: column; gap: 15px; }
+    .nav-menu { gap: 15px; flex-wrap: wrap; justify-content: center; }
+    .prompter-container { top: 115px; }
+.sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ad-space { min-height: 120px; }
+.ad-video { max-height: 120px; }
+}
+@media (max-width: 480px) {
+.sidebar { grid-template-columns: 1fr; }
+}
